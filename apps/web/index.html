@@ -15,11 +15,11 @@
     <link rel="canonical" href="https://brysonbenjamin.com/" />
     <script>
       (() => {
-        const stored = window.localStorage.getItem("bb-theme");
-        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (stored === "dark" || (!stored && systemDark)) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+        try {
+          if (window.localStorage.getItem("bb-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch { /* Light is the default if storage is unavailable. */ }
       })();
     </script>
   </head>

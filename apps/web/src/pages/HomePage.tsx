@@ -96,11 +96,11 @@ function HomePage() {
             <p className="consult-hero__note">San Francisco Bay Area · Remote collaboration · Open to consulting and solutions roles</p>
           </div>
           <aside className="consult-hero__panel" aria-label="Areas of expertise" ref={heroAnchorRef}>
-            <div className="consult-panel__top"><span>01 / WHAT I DO</span><Mascot decorative size={52} /></div>
+            <div className="consult-panel__top"><span>A practical approach</span><Mascot decorative size={36} /></div>
             <div className="consult-panel__line"><Compass size={24} aria-hidden="true" /><div><strong>Clarify the problem</strong><span>Discovery, scoping & system design</span></div></div>
             <div className="consult-panel__line"><Layers3 size={24} aria-hidden="true" /><div><strong>Build the solution</strong><span>Full-stack software & integrations</span></div></div>
             <div className="consult-panel__line"><Workflow size={24} aria-hidden="true" /><div><strong>Improve the workflow</strong><span>Automation, QA & deployment</span></div></div>
-            <div className="consult-panel__footer"><span>PRODUCT THINKING</span><span>+</span><span>ENGINEERING</span></div>
+            <div className="consult-panel__footer"><span>Product thinking</span><span>+</span><span>Engineering</span></div>
           </aside>
         </div>
         <div className="consult-proof-strip">
@@ -110,7 +110,7 @@ function HomePage() {
         </div>
       </Section>
 
-      <Section className="consult-section" eyebrow="01 / Services" id="services">
+      <Section className="consult-section" eyebrow="Services" id="services">
         <div className="consult-section__heading">
           <h2>Where I can help.</h2>
           <p>Focused technical engagements for teams with real operational problems, growing products, or existing software in need of improvement.</p>
@@ -129,7 +129,7 @@ function HomePage() {
         </div>
       </Section>
 
-      <Section className="consult-section consult-work" eyebrow="02 / Selected engagements" id="work">
+      <Section className="consult-section consult-work" eyebrow="Selected engagements" id="work">
         <div className="consult-section__heading" ref={workAnchorRef}>
           <h2>Work grounded in real products.</h2>
           <p>Examples of software, technical problem-solving and product implementation. Each describes my specific contribution rather than claiming sole ownership of the product.</p>
@@ -146,7 +146,7 @@ function HomePage() {
         </div>
       </Section>
 
-      <Section className="consult-section" eyebrow="03 / Working together" id="approach">
+      <Section className="consult-section" eyebrow="Working together" id="approach">
         <div className="consult-section__heading"><h2>Clear scope. Visible delivery.</h2><p>I work with you to define a practical engagement rather than prescribe technology before understanding the problem.</p></div>
         <div className="consult-process">
           {approach.map((step, index) => <article key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}
@@ -157,14 +157,14 @@ function HomePage() {
         <p className="consult-scope-note">Engagements are quoted based on scope, complexity and agreed deliverables. An introductory conversation is a chance to determine whether there’s a fit.</p>
       </Section>
 
-      <Section className="consult-section consult-about" eyebrow="04 / About me" id="about">
+      <Section className="consult-section consult-about" eyebrow="About me" id="about">
         <div className="consult-about__grid">
           <div><h2>Product-minded, technically hands-on.</h2><p>I combine product management, software engineering and an understanding of business operations. I studied economics and data science at NYU and have worked across education, marketplaces, fintech QA and enterprise process analysis.</p><p>I use AI-assisted tooling to accelerate exploration and implementation, while treating requirements, validation and maintainability as engineering responsibilities.</p></div>
           <div className="consult-stack"><h3>Tools & practices</h3><div className="consult-tags">{["React", "TypeScript", "Python", "Django", "SQL / Postgres", "REST APIs", "OAuth", "Cloudflare", "GCP", "CI/CD", "Testing", "MCP / AI integration"].map(tag => <span key={tag}>{tag}</span>)}</div><Link className="bb-button bb-button--md bb-button--secondary" to="/resume">View resume <FileText size={17} aria-hidden="true" /></Link></div>
         </div>
       </Section>
 
-      <Section className="consult-section consult-contact" eyebrow="05 / Get in touch" id="contact">
+      <Section className="consult-section consult-contact" eyebrow="Get in touch" id="contact">
         <div className="consult-contact__panel">
           <div><h2>Have a problem worth solving?</h2><p>Tell me about your business, the current workflow or application, and what you’d like to improve. We can discuss the scope and find a practical next step.</p><p className="consult-contact__email">hello@brysonbenjamin.com</p></div>
           <div className="consult-contact__actions"><a className="bb-button bb-button--lg bb-button--primary" href="mailto:hello@brysonbenjamin.com?subject=Technical%20consulting%20inquiry">Start a conversation <Mail size={18} aria-hidden="true" /></a><a className="bb-button bb-button--md bb-button--secondary" href="https://www.linkedin.com/in/bryson-benjamin-41677a21b/">Connect on LinkedIn <ExternalLink size={17} aria-hidden="true" /></a><a className="bb-button bb-button--md bb-button--ghost" href="https://github.com/BrysonBenjamin">GitHub <GitBranch size={17} aria-hidden="true" /><ExternalLink size={14} aria-hidden="true" /></a></div>

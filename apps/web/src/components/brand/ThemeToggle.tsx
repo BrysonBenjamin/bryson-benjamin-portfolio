@@ -5,17 +5,13 @@ type Theme = "dark" | "light";
 
 const storageKey = "bb-theme";
 
-function getSystemTheme(): Theme {
-  if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    return "dark";
-  }
-
-  return "light";
-}
-
 function getStoredTheme(): Theme | null {
-  const stored = window.localStorage.getItem(storageKey);
-  return stored === "dark" || stored === "light" ? stored : null;
+  try {
+    const stored = window.localStorage.getItem(storageKey);
+    return stored === "dark" || stored === "light" ? stored : null;
+  } catch {
+    return null;
+  }
 }
 
 function applyTheme(theme: Theme) {
@@ -32,14 +28,14 @@ export function ThemeToggle() {
   );
 
   useEffect(() => {
-    const initialTheme = getStoredTheme() ?? getSystemTheme();
+    const initialTheme = getStoredTheme() ?? "light";
     setTheme(initialTheme);
     applyTheme(initialTheme);
   }, []);
 
   function toggleTheme() {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-    window.localStorage.setItem(storageKey, nextTheme);
+    try { window.localStorage.setItem(storageKey, nextTheme); } catch { /* Theme still works for this visit. */ }
     setTheme(nextTheme);
     applyTheme(nextTheme);
   }

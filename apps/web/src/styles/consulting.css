@@ -101,3 +101,53 @@
   .site-nav { gap:0; }
   .site-nav a { padding:7px 8px; font-size:.81rem; }
 }
+
+/* Editorial consultancy: warm paper, ink, restrained type and open rule-led sections. */
+.consult-hero__copy h1, .consult-section h2 {
+  font-family:var(--font-editorial); font-weight:400; letter-spacing:-.047em;
+}
+.consult-hero__copy h1 { font-size:clamp(3.35rem,6.2vw,6.2rem); line-height:1.035; text-wrap:initial; }
+.consult-hero__copy h1 em { font-style:italic; }
+.consult-section h2 { line-height:1.12; letter-spacing:-.035em; }
+.consult-hero__copy .hero-kicker, .consult-section .section__eyebrow, .consult-panel__top >span,
+.consult-panel__footer, .consult-proof-strip span, .consult-case__eyebrow,
+.consult-service__top span, .consult-label, .consult-process article >span {
+  font-family:var(--font-sans); font-weight:650; letter-spacing:.085em; font-size:.72rem;
+}
+.consult-hero__copy .hero-kicker, .consult-section .section__eyebrow { color:var(--accent-strong); }
+.consult-hero__panel { background:var(--surface-sunken); border:0; border-top:3px solid var(--accent); border-radius:2px; box-shadow:none; padding:clamp(1.5rem,3vw,2.5rem); }
+.consult-panel__top >span { font-size:.82rem; }
+.consult-panel__line { padding:1.3rem 0; }
+.consult-panel__footer { text-transform:none; letter-spacing:.01em; }
+.consult-proof-strip { margin-top:3.75rem; }
+.consult-proof-strip strong { font-size:1rem; font-weight:650; }
+.consult-section { padding-block:clamp(3rem,6vw,5.5rem); }
+.consult-service-grid { gap:0 2.5rem; }
+.consult-service { background:transparent; border:none; border-radius:0; border-top:1px solid var(--line-strong); padding:1.7rem 0 2rem; }
+.consult-service__top { margin-bottom:.85rem; }
+.consult-service__deliverable { border-top:1px solid var(--line); }
+.consult-case-grid { gap:1.4rem; }
+.consult-case { background:var(--surface-card); border:0; border-top:3px solid var(--accent); border-radius:2px; padding:1.5rem; }
+.consult-case__head h3 { font-family:var(--font-editorial); font-weight:400; font-size:2rem; }
+.consult-case__section h4 { font-family:var(--font-sans); letter-spacing:.08em; }
+.consult-engagement-grid { gap:1.5rem; }
+.consult-engagement-grid article { background:transparent; border:0; border-radius:0; border-top:1px solid var(--line-strong); padding:1.3rem 0; }
+.consult-stack { border:0; border-top:3px solid var(--accent); border-radius:2px; background:var(--surface-sunken); }
+.consult-contact__panel { background:var(--surface-sunken); border:0; border-top:3px solid var(--accent); border-radius:2px; }
+.consult-contact { padding-top:1.5rem; }
+.consult-tags >span { border-radius:4px; background:transparent; }
+.site-header { border-bottom:1px solid var(--line-strong); }
+.site-brand { font-weight:700; }
+.site-nav a { font-weight:550; }
+.consult-hero .bb-button, .consult-contact .bb-button, .site-actions__mail { border-radius:4px; }
+@media(max-width:760px) {
+  .consult-hero__copy h1 { font-size:clamp(2.75rem,11vw,4.65rem); letter-spacing:-.045em; }
+  .consult-proof-strip { margin-top:2.25rem; }
+  .consult-service-grid, .consult-engagement-grid { gap:0; }
+  .consult-case-grid { gap:1rem; }
+}
+@media(max-width:640px) {
+  .site-nav { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; }
+  .site-nav a { padding:7px 6px; white-space:nowrap; font-size:.79rem; flex-shrink:0; }
+  .consult-section { scroll-margin-top:112px; }
+}
