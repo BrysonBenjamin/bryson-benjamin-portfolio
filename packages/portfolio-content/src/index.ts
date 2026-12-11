@@ -25,9 +25,9 @@ export type PublicStatusNote = {
 export const publicProfile = {
   name: "Bryson Benjamin",
   domain: "brysonbenjamin.com",
-  role: "Product manager / full-stack engineer",
+  role: "Technical consultant / solutions engineer",
   summary:
-    "Bryson builds product systems and full-stack tools, keeping product strategy close to implementation.",
+    "Bryson helps businesses turn operational requirements into practical software, connecting product discovery, full-stack development, systems integration and delivery.",
   contact: {
     emailHref: "mailto:hello@brysonbenjamin.com",
     githubHref: "https://github.com/BrysonBenjamin"

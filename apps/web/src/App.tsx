@@ -23,7 +23,7 @@ function App() {
         <div className="portfolio-shell">
           <SiteHeader />
 
-          <main aria-label="Bryson Benjamin portfolio">
+          <main aria-label="Bryson Benjamin technical consulting">
             <Routes location={background ?? location}>
               <Route path="/" element={<HomePage />} />
               <Route path="/research" element={<ResearchPage />} />

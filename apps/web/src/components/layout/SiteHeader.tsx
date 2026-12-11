@@ -4,10 +4,11 @@ import { Mascot } from "../brand/Mascot";
 import { ThemeToggle } from "../brand/ThemeToggle";
 
 const navItems = [
+  { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
-  { href: "/#writing", label: "Writing" },
+  { href: "/#approach", label: "Approach" },
   { href: "/#about", label: "About" },
-  { href: "/sa-sa/playground", label: "Sa-Sa Lab" }
+  { href: "/#contact", label: "Contact" }
 ];
 
 export function SiteHeader() {
@@ -25,7 +26,6 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
-          <Link to="/research">Research</Link>
           <Link to="/resume">Resume</Link>
         </nav>
 
@@ -41,10 +41,10 @@ export function SiteHeader() {
           <ThemeToggle />
           <a
             className="bb-button bb-button--sm bb-button--secondary site-actions__mail"
-            href="mailto:hello@brysonbenjamin.com"
+            href="/#contact"
           >
             <Mail size={16} aria-hidden="true" />
-            Say hello
+            Discuss a project
           </a>
         </div>
       </div>
