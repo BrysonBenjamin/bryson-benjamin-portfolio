@@ -111,4 +111,4 @@ ORDER BY day DESC, event;
 
 For outreach attribution, use `?utm_source=linkedin`, `?utm_source=email` or `?utm_source=outreach`. To compare source categories, group `count` by `source` and `event`. Clicks indicate interest, not confirmed meetings or unique visitors. There is no public reporting endpoint.
 
-The contact CTA uses an email inquiry by default. Set `VITE_CONSULTATION_BOOKING_URL` to an approved HTTPS scheduling page in the Cloudflare Pages production build environment and redeploy to switch to a booking link while retaining email as a fallback.
+The hero and contact CTAs use the public Google Calendar appointment schedule. Set `VITE_CONSULTATION_BOOKING_URL` in the Cloudflare Pages production build environment to override the scheduling link; email remains available as a fallback.

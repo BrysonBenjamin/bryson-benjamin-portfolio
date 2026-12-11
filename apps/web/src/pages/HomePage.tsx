@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ExternalLink, FileText, Mail, Layers3, Workflow, Wrench, Compass } from "lucide-react";
+import { ArrowRight, Check, ExternalLink, FileText, CalendarDays, Layers3, Workflow, Wrench, Compass } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Section } from "../components/layout/Section";
 import { approach, caseStudies, engagements, services } from "../content/consulting";
@@ -17,8 +17,8 @@ function HomePage() {
               from customer-facing products to internal tools and systems integrations.
             </p>
             <div className="hero-actions">
-              <a className="bb-button bb-button--lg bb-button--primary" href="#contact" data-analytics="contact_intent" data-analytics-location="hero">
-                Discuss a project <ArrowRight size={18} aria-hidden="true" />
+              <a className="bb-button bb-button--lg bb-button--primary" href={consultationHref} target="_blank" rel="noopener noreferrer" data-analytics="booking_click" data-analytics-location="hero">
+                Book an introductory call <ArrowRight size={18} aria-hidden="true" />
               </a>
               <a className="bb-button bb-button--lg bb-button--secondary" href="#work" data-analytics="work_click" data-analytics-location="hero">Explore my work</a>
             </div>
@@ -96,7 +96,7 @@ function HomePage() {
       <Section className="consult-section consult-contact" eyebrow="Get in touch" id="contact">
         <div className="consult-contact__panel">
           <div><h2>Let's talk about your project.</h2><p>Start with a 20-minute introductory conversation about your business, the workflow or application you want to improve, and your goals. No commitment required.</p><p className="consult-contact__email"><a href={consultationEmail} data-analytics="email_click" data-analytics-location="contact">hello@brysonbenjamin.com</a></p></div>
-          <div className="consult-contact__actions"><a className="bb-button bb-button--lg bb-button--primary" href={consultationHref} data-analytics={consultationHref.startsWith("mailto:") ? "email_click" : "booking_click"} data-analytics-location="contact">{consultationLabel} <Mail size={18} aria-hidden="true" /></a><a className="bb-button bb-button--md bb-button--secondary" href="https://www.linkedin.com/in/bryson-benjamin-41677a21b/" data-analytics="linkedin_click" data-analytics-location="contact">Connect on LinkedIn <ExternalLink size={17} aria-hidden="true" /></a></div>
+          <div className="consult-contact__actions"><a className="bb-button bb-button--lg bb-button--primary" href={consultationHref} target="_blank" rel="noopener noreferrer" data-analytics="booking_click" data-analytics-location="contact">{consultationLabel} <CalendarDays size={18} aria-hidden="true" /></a><a className="bb-button bb-button--md bb-button--secondary" href="https://www.linkedin.com/in/bryson-benjamin-41677a21b/" data-analytics="linkedin_click" data-analytics-location="contact">Connect on LinkedIn <ExternalLink size={17} aria-hidden="true" /></a></div>
         </div>
       </Section>
     </>
