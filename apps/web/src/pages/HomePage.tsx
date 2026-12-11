@@ -3,6 +3,13 @@ import { Link } from "react-router-dom";
 import { Section } from "../components/layout/Section";
 import { approach, caseStudies, engagements, services } from "../content/consulting";
 import { consultationEmail, consultationHref, consultationLabel } from "../content/contact";
+import cookshareMarketplace from "../assets/cookshare-marketplace.jpg";
+import ienrollPrograms from "../assets/ienroll-programs.jpg";
+
+const casePreviews = {
+  cookshare: { src: cookshareMarketplace, alt: "CookShare customer marketplace browsing and food discovery interface", caption: "Customer marketplace · Local demo catalog", width: 1280, height: 640 },
+  ienroll: { src: ienrollPrograms, alt: "iEnroll program listings with enrollment details and registration controls", caption: "Program enrollment · Local demo listings", width: 1280, height: 720 },
+} as const;
 
 function HomePage() {
   return (
@@ -61,12 +68,16 @@ function HomePage() {
       <Section className="consult-section consult-work" eyebrow="Selected work" id="work">
         <div className="consult-section__heading">
           <h2>Work grounded in real products.</h2>
-          <p>Examples of my work across product development, operational software and AI systems.</p>
+          <p>Two product engagements spanning marketplace operations and education administration.</p>
         </div>
         <div className="consult-case-grid">
           {caseStudies.map((study, index) => <article className="consult-case" id={study.id} key={study.id}>
             <div className="consult-case__eyebrow"><span>{study.sector}</span><span>0{index + 1}</span></div>
-            <div className="consult-case__head"><h3>{study.name}</h3><p>{study.title}</p><span>{study.role}</span></div>
+            <div className="consult-case__head"><h3>{study.name}</h3><p>{study.title}</p><span>{study.role}</span><a className="consult-case__link" href={study.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${study.name} (opens in a new tab)`}>{study.domain} <ExternalLink size={15} aria-hidden="true" /></a></div>
+            <figure className="consult-case__preview">
+              <div className="consult-case__image"><img src={casePreviews[study.id].src} alt={casePreviews[study.id].alt} width={casePreviews[study.id].width} height={casePreviews[study.id].height} loading="lazy" decoding="async" /></div>
+              <figcaption>{casePreviews[study.id].caption}</figcaption>
+            </figure>
             <div className="consult-case__section"><h4>Challenge</h4><p>{study.challenge}</p></div>
             <div className="consult-case__section"><h4>My contribution</h4><ul>{study.contribution.map(item => <li key={item}>{item}</li>)}</ul></div>
             <div className="consult-case__section consult-case__outcome"><h4>Delivery</h4><p>{study.outcome}</p></div>

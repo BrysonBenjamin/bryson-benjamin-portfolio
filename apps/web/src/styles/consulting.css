@@ -36,13 +36,18 @@
 .consult-service li svg { color:var(--success); flex:0 0 15px; margin-top:.25rem; }
 .consult-service__deliverable { margin-top:auto; border-top:1px solid var(--line); padding-top:.85rem; font-size:.87rem; color:var(--text-secondary); line-height:1.5; }
 .consult-service__deliverable span { display:block; color:var(--text-body); margin-bottom:.3rem; font-weight:700; }
-.consult-case-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.consult-case-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
 .consult-case { display:flex; flex-direction:column; background:var(--surface-card); border:1px solid var(--line); border-radius:15px; padding:1.35rem; min-width:0; }
 .consult-case__eyebrow { display:flex; justify-content:space-between; gap:.7rem; color:var(--accent-strong); border-bottom:1px solid var(--line); padding-bottom:.85rem; line-height:1.4; }
 .consult-case__head { padding:1rem 0; }
 .consult-case h3 { font-size:1.75rem; letter-spacing:-.03em; margin:0 0 .5rem; }
 .consult-case__head p { font-size:1.08rem; font-weight:650; line-height:1.35; margin:0 0 .7rem; }
 .consult-case__head >span { display:block; font-size:.81rem; color:var(--text-muted); }
+.consult-case__link { display:inline-flex; align-items:center; gap:.4rem; color:var(--accent-strong); font-size:.88rem; font-weight:650; margin-top:.8rem; text-underline-offset:.21em; }
+.consult-case__preview { margin:0 0 1rem; }
+.consult-case__image { aspect-ratio:16/9; display:flex; align-items:center; overflow:hidden; border:1px solid var(--line); background:#f6f5f3; }
+.consult-case__image img { display:block; width:100%; height:100%; object-fit:contain; }
+.consult-case__preview figcaption { color:var(--text-muted); font-family:var(--font-mono); font-size:.68rem; line-height:1.5; margin:.5rem 0 0; }
 .consult-case__section { padding:.85rem 0; border-top:1px solid var(--line); }
 .consult-case__section h4 { margin:0 0 .5rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); font:700 .7rem var(--font-mono); }
 .consult-case__section p,.consult-case__section li { font-size:.88rem; line-height:1.6; color:var(--text-secondary); margin:0; }

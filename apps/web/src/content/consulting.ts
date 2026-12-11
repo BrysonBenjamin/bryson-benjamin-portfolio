@@ -33,6 +33,8 @@ export const caseStudies = [
   {
     id: "cookshare",
     name: "CookShare",
+    url: "https://cookshare.us",
+    domain: "cookshare.us",
     sector: "Marketplace · Food distribution",
     title: "Connecting marketplace operations from discovery to checkout.",
     role: "Product management & full-stack engineering",
@@ -48,6 +50,8 @@ export const caseStudies = [
   {
     id: "ienroll",
     name: "iEnroll",
+    url: "https://beebest.ienroll.co",
+    domain: "beebest.ienroll.co",
     sector: "Education · Business operations",
     title: "Making enrollment and school administration easier to operate.",
     role: "Product management & full-stack engineering",
@@ -59,21 +63,6 @@ export const caseStudies = [
     ],
     outcome: "Improved administrative workflows, communications tooling and access to operational records.",
     tags: ["React", "Django", "Workflow design", "Reporting"]
-  },
-  {
-    id: "ekrixi",
-    name: "Ekrixi AI",
-    sector: "Independent project · AI systems",
-    title: "Building an AI-native knowledge graph workspace.",
-    role: "Product design & engineering",
-    challenge: "Worldbuilding requires structured information, context-aware navigation and an interface that supports exploration.",
-    contribution: [
-      "Designed a knowledge graph with ten node categories and seven relationship types.",
-      "Built a 13-tool TypeScript MCP server and context-ranking workflow.",
-      "Deployed the prototype with Gemini, Firebase and Google Cloud Run."
-    ],
-    outcome: "Built a working AI-powered product prototype demonstrating practical integration and system design.",
-    tags: ["MCP", "Gemini", "TypeScript", "Knowledge graphs"]
   }
 ] as const;
 
