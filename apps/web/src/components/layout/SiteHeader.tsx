@@ -1,6 +1,5 @@
 import { GitBranch, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Mascot } from "../brand/Mascot";
 import { ThemeToggle } from "../brand/ThemeToggle";
 
 const navItems = [
@@ -16,7 +15,6 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner">
         <a className="site-brand" href="/" aria-label="Bryson Benjamin home">
-          <Mascot decorative size={28} />
           <span>Bryson Benjamin</span>
         </a>
 

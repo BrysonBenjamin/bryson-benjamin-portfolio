@@ -40,7 +40,7 @@ function App() {
           )}
 
           <SiteFooter />
-          <SaSaActor hidden={Boolean(background)} />
+          {location.pathname === "/sa-sa/playground" && <SaSaActor hidden={Boolean(background)} />}
         </div>
       </SaSaSceneProvider>
     </SaSaProvider>

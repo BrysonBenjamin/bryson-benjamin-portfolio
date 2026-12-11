@@ -8,7 +8,6 @@ export function SiteFooter() {
           <a href="/#lab">Build lab</a>
           <a href="/#writing">Writing</a>
           <a href="/research">Research</a>
-          <a href="/sa-sa/playground">Sa-Sa Lab</a>
           <a href="/resume">Resume</a>
           <a href="https://www.linkedin.com/in/bryson-benjamin-41677a21b/">LinkedIn</a>
           <a href="https://github.com/BrysonBenjamin">GitHub</a>

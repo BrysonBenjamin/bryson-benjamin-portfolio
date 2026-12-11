@@ -1,7 +1,6 @@
 import { useCallback } from "react";
 import { ArrowRight, Check, ExternalLink, FileText, GitBranch, Mail, Layers3, Workflow, Wrench, Compass } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Mascot } from "../components/brand/Mascot";
 import { RiverBuildLog } from "../components/feed/RiverBuildLog";
 import { Section } from "../components/layout/Section";
 import { WorkShowcase } from "../components/work/WorkShowcase";
@@ -96,7 +95,7 @@ function HomePage() {
             <p className="consult-hero__note">San Francisco Bay Area · Remote collaboration · Open to consulting and solutions roles</p>
           </div>
           <aside className="consult-hero__panel" aria-label="Areas of expertise" ref={heroAnchorRef}>
-            <div className="consult-panel__top"><span>A practical approach</span><Mascot decorative size={36} /></div>
+            <div className="consult-panel__top"><span>A practical approach</span></div>
             <div className="consult-panel__line"><Compass size={24} aria-hidden="true" /><div><strong>Clarify the problem</strong><span>Discovery, scoping & system design</span></div></div>
             <div className="consult-panel__line"><Layers3 size={24} aria-hidden="true" /><div><strong>Build the solution</strong><span>Full-stack software & integrations</span></div></div>
             <div className="consult-panel__line"><Workflow size={24} aria-hidden="true" /><div><strong>Improve the workflow</strong><span>Automation, QA & deployment</span></div></div>
