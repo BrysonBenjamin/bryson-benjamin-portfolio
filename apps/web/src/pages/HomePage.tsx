@@ -5,10 +5,18 @@ import { approach, caseStudies, engagements, services } from "../content/consult
 import { consultationEmail, consultationHref, consultationLabel } from "../content/contact";
 import cookshareMarketplace from "../assets/cookshare-marketplace.jpg";
 import ienrollPrograms from "../assets/ienroll-programs.jpg";
+import cookshareVendor from "../assets/cookshare-vendor.jpg";
+import cookshareDistributor from "../assets/cookshare-distributor.jpg";
+import ienrollStaff from "../assets/ienroll-staff.jpg";
+import ienrollAdmin from "../assets/ienroll-admin.jpg";
 
-const casePreviews = {
-  cookshare: { src: cookshareMarketplace, alt: "CookShare customer marketplace browsing and food discovery interface", caption: "Customer marketplace · Local demo catalog", width: 1280, height: 640 },
-  ienroll: { src: ienrollPrograms, alt: "iEnroll program listings with enrollment details and registration controls", caption: "Program enrollment · Local demo listings", width: 1280, height: 720 },
+const portalPreviews = {
+  "cookshare-marketplace": { src: cookshareMarketplace, alt: "CookShare customer marketplace with scheduled food listings", width: 1280, height: 640 },
+  "cookshare-vendor": { src: cookshareVendor, alt: "CookShare vendor product catalog with pricing, lifecycle controls and drop scheduling", width: 1280, height: 654 },
+  "cookshare-distributor": { src: cookshareDistributor, alt: "CookShare distributor order manifest showing demo orders, pickup locations and item quantities", width: 1280, height: 658 },
+  "ienroll-programs": { src: ienrollPrograms, alt: "iEnroll enrollment program listings with registration options", width: 1280, height: 720 },
+  "ienroll-staff": { src: ienrollStaff, alt: "iEnroll staff driver attendance workspace with roster and check-in controls", width: 1280, height: 720 },
+  "ienroll-admin": { src: ienrollAdmin, alt: "iEnroll administrative staff operations workspace with driver and pickup filters", width: 1280, height: 720 },
 } as const;
 
 function HomePage() {
@@ -68,17 +76,33 @@ function HomePage() {
       <Section className="consult-section consult-work" eyebrow="Selected work" id="work">
         <div className="consult-section__heading">
           <h2>Work grounded in real products.</h2>
-          <p>Two product engagements spanning marketplace operations and education administration.</p>
+          <p>Two connected product ecosystems — each with distinct user-facing portals and shared business workflows. Explore how the software supports the people who use it.</p>
         </div>
         <div className="consult-case-grid">
           {caseStudies.map((study, index) => <article className="consult-case" id={study.id} key={study.id}>
             <div className="consult-case__eyebrow"><span>{study.sector}</span><span>0{index + 1}</span></div>
             <div className="consult-case__head"><h3>{study.name}</h3><p>{study.title}</p><span>{study.role}</span><a className="consult-case__link" href={study.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${study.name} (opens in a new tab)`}>{study.domain} <ExternalLink size={15} aria-hidden="true" /></a></div>
-            <figure className="consult-case__preview">
-              <div className="consult-case__image"><img src={casePreviews[study.id].src} alt={casePreviews[study.id].alt} width={casePreviews[study.id].width} height={casePreviews[study.id].height} loading="lazy" decoding="async" /></div>
-              <figcaption>{casePreviews[study.id].caption}</figcaption>
-            </figure>
-            <div className="consult-case__section"><h4>Challenge</h4><p>{study.challenge}</p></div>
+            <div className="consult-case__section consult-ecosystem"><h4>Business model & challenge</h4><p>{study.challenge}</p><p>{study.ecosystem}</p></div>
+            <div className="consult-case__section consult-ecosystem"><h4>How the system connects</h4>
+              <ol className="consult-workflow" aria-label={`${study.name} business workflow`}>
+                {study.workflow.map((step, i) => <li key={step.title}><span className="consult-workflow__number">0{i + 1}</span><div><strong>{step.title}</strong><p>{step.detail}</p></div></li>)}
+              </ol>
+            </div>
+            <div className="consult-case__section consult-ecosystem"><h4>Product suite · three portals</h4>
+              <div className="consult-portals">
+                {study.portals.map((portal, i) => {
+                  const preview = portalPreviews[portal.id];
+                  return <section className="consult-portal" key={portal.id}>
+                    <div className="consult-portal__label"><span>0{i + 1} / {portal.audience}</span></div>
+                    <h5>{portal.title}</h5><p>{portal.description}</p>
+                    <figure className="consult-case__preview">
+                      <a className="consult-case__image consult-portal__image" href={preview.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${portal.title} screenshot at full size`}><img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="lazy" decoding="async" /></a>
+                      <figcaption>{portal.caption} <a href={preview.src} target="_blank" rel="noopener noreferrer" aria-label={`View ${portal.title} screenshot at full size`}>View image <ExternalLink size={12} aria-hidden="true" /></a></figcaption>
+                    </figure>
+                  </section>;
+                })}
+              </div>
+            </div>
             <div className="consult-case__section"><h4>My contribution</h4><ul>{study.contribution.map(item => <li key={item}>{item}</li>)}</ul></div>
             <div className="consult-case__section consult-case__outcome"><h4>Delivery</h4><p>{study.outcome}</p></div>
             <div className="consult-tags">{study.tags.map(tag => <span key={tag}>{tag}</span>)}</div>

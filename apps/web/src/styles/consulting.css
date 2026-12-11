@@ -164,3 +164,28 @@
   .site-actions__mail { display:inline-flex; padding-inline:8px; gap:4px; white-space:nowrap; }
   .site-actions__mail svg { display:none; }
 }
+
+/* Connected product ecosystems: process first, role-specific application views second. */
+.consult-ecosystem > p + p { margin-top:.65rem; }
+.consult-workflow { list-style:none; padding:0; margin:.85rem 0 0; display:grid; gap:0; }
+.consult-workflow li { position:relative; display:grid; grid-template-columns:2.2rem minmax(0,1fr); gap:.65rem; padding:.7rem 0; }
+.consult-workflow li:not(:last-child)::before { content:""; position:absolute; width:1px; left:1.075rem; top:2.9rem; bottom:-.65rem; background:var(--line-strong); }
+.consult-workflow__number { width:2.2rem; height:2.2rem; display:grid; place-items:center; border:1px solid var(--line-strong); color:var(--accent-strong); font:650 .75rem var(--font-sans); background:var(--surface-card); z-index:1; }
+.consult-workflow strong { font-size:.95rem; color:var(--text-body); }
+.consult-workflow p { margin:.2rem 0 0; font-size:.89rem; line-height:1.5; }
+.consult-portals { display:grid; gap:1.25rem; margin-top:.85rem; }
+.consult-portal + .consult-portal { border-top:1px solid var(--line); padding-top:1.25rem; }
+.consult-portal__label { font:650 .68rem var(--font-sans); letter-spacing:.065em; text-transform:uppercase; color:var(--accent-strong); }
+.consult-portal h5 { margin:.35rem 0 .4rem; font:650 1.15rem/1.35 var(--font-sans); letter-spacing:-.02em; color:var(--text-body); }
+.consult-portal > p { margin:0 0 .7rem; font-size:.89rem; line-height:1.55; }
+.consult-portal .consult-case__preview { margin:0; }
+.consult-portal__image { display:block; overflow:hidden; }
+.consult-portal__image img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:var(--surface-sunken); }
+.consult-portal__image:hover { border-color:var(--accent-strong); }
+.consult-portal figcaption { display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem; flex-wrap:wrap; }
+.consult-portal figcaption a { color:var(--accent-strong); text-decoration:underline; text-underline-offset:3px; display:inline-flex; align-items:center; gap:.25rem; white-space:nowrap; }
+.consult-case { scroll-margin-top:125px; }
+@media(max-width:760px) {
+  .consult-case { padding:1.15rem; }
+  .consult-portal h5 { font-size:1.1rem; }
+}
