@@ -12,7 +12,7 @@ export function SiteFooter() {
           <a href="mailto:hello@brysonbenjamin.com" data-analytics="email_click" data-analytics-location="footer">Email</a>
         </div>
       </div>
-      <p className="consult-privacy">Analytics measures aggregate visits and link clicks without analytics cookies or visitor identifiers.</p>
+      <p className="consult-privacy">Analytics measures aggregate visits and link clicks without analytics cookies or persistent visitor identifiers.</p>
     </footer>
   );
 }

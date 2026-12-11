@@ -6,3 +6,8 @@ pages_build_output_dir = "dist"
 binding = "PUBLIC_FEED_DB"
 database_name = "brysonbenjamin-public"
 database_id = "630b3025-d7a9-4039-bf3e-0ca97bda6843"
+
+# Publishable ingestion token for the dedicated BrysonBenjamin.com project (not an account/API credential).
+[vars]
+POSTHOG_PROJECT_KEY = "phc_no52eQPmWSSaXMw3CSU9nFE4hkBvfvUoU7afo9jWSvoL"
+POSTHOG_INGEST_HOST = "https://us.i.posthog.com"

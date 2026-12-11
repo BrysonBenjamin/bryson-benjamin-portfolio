@@ -1,10 +1,12 @@
 import { isAnalyticsPayload } from "../../src/analytics/events";
+import { relayPostHogEvent } from "../../src/analytics/posthog";
 
-type Env = { PUBLIC_FEED_DB: D1Database };
+type Env = { PUBLIC_FEED_DB: D1Database; POSTHOG_PROJECT_KEY?: string; POSTHOG_INGEST_HOST?: string };
 const headers = { "Cache-Control": "no-store" };
 const maximumBytes = 512;
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
+export async function onRequestPost(context: { request: Request; env: Env; waitUntil: (promise: Promise<unknown>) => void }) {
+  const { request, env } = context;
   const url = new URL(request.url);
   if (!["brysonbenjamin.com", "www.brysonbenjamin.com"].includes(url.hostname)) return new Response(null, { status: 204, headers });
   if (request.headers.get("Origin") !== url.origin || (request.headers.get("Sec-Fetch-Site") && request.headers.get("Sec-Fetch-Site") !== "same-origin")) {
@@ -33,6 +35,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       VALUES (?, ?, ?, ?, ?, 1)
       ON CONFLICT(day, event, route, placement, source) DO UPDATE SET count = count + 1`)
       .bind(day, payload.event, payload.route, payload.placement, payload.source).run();
+    context.waitUntil(relayPostHogEvent(payload, env.POSTHOG_PROJECT_KEY, env.POSTHOG_INGEST_HOST));
     return new Response(null, { status: 204, headers });
   } catch { return new Response(null, { status: 503, headers }); }
 }

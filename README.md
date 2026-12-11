@@ -112,3 +112,5 @@ ORDER BY day DESC, event;
 For outreach attribution, use `?utm_source=linkedin`, `?utm_source=email` or `?utm_source=outreach`. To compare source categories, group `count` by `source` and `event`. Clicks indicate interest, not confirmed meetings or unique visitors. There is no public reporting endpoint.
 
 The hero and contact CTAs use the public Google Calendar appointment schedule. Set `VITE_CONSULTATION_BOOKING_URL` in the Cloudflare Pages production build environment to override the scheduling link; email remains available as a fallback.
+
+Optional PostHog relay: the same allowlisted production events can be sent server-side using `POSTHOG_PROJECT_KEY` (a dedicated project ingestion token, not a personal API key) and `POSTHOG_INGEST_HOST`. Only event names, route, placement and coarse referral source are sent, plus a random per-event ID. Person processing and GeoIP enrichment are disabled; no cookies, autocapture, replay, or visitor-level funnel data. PostHog event counts are best effort; D1 remains the primary first-party record.
