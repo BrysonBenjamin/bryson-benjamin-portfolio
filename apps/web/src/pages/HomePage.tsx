@@ -14,9 +14,9 @@ const portalPreviews = {
   "cookshare-marketplace": { src: cookshareMarketplace, alt: "CookShare customer marketplace with scheduled food listings", width: 1280, height: 640 },
   "cookshare-vendor": { src: cookshareVendor, alt: "CookShare vendor product catalog with pricing, lifecycle controls and drop scheduling", width: 1280, height: 654 },
   "cookshare-distributor": { src: cookshareDistributor, alt: "CookShare distributor order manifest showing demo orders, pickup locations and item quantities", width: 1280, height: 658 },
-  "ienroll-programs": { src: ienrollPrograms, alt: "iEnroll enrollment program listings with registration options", width: 1280, height: 720 },
-  "ienroll-staff": { src: ienrollStaff, alt: "iEnroll staff driver attendance workspace with roster and check-in controls", width: 1280, height: 720 },
-  "ienroll-admin": { src: ienrollAdmin, alt: "iEnroll administrative staff operations workspace with driver and pickup filters", width: 1280, height: 720 },
+  "ienroll-programs": { src: ienrollPrograms, alt: "iEnroll family portal sidebar and program catalog with enrollment options", width: 1280, height: 720 },
+  "ienroll-staff": { src: ienrollStaff, alt: "iEnroll teacher portal sidebar and classroom worksheet work-check roster", width: 1280, height: 720 },
+  "ienroll-admin": { src: ienrollAdmin, alt: "iEnroll administration portal sidebar and enrollment sales order review table", width: 1280, height: 720 },
 } as const;
 
 function HomePage() {
@@ -97,7 +97,7 @@ function HomePage() {
                     <h5>{portal.title}</h5><p>{portal.description}</p>
                     <figure className="consult-case__preview">
                       <a className="consult-case__image consult-portal__image" href={preview.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${portal.title} screenshot at full size`}><img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="lazy" decoding="async" /></a>
-                      <figcaption>{portal.caption} <a href={preview.src} target="_blank" rel="noopener noreferrer" aria-label={`View ${portal.title} screenshot at full size`}>View image <ExternalLink size={12} aria-hidden="true" /></a></figcaption>
+                      <figcaption>{portal.caption} <a href={preview.src} target="_blank" rel="noopener noreferrer" aria-label={`View ${portal.title} screenshot at full size`}>Full size <ExternalLink size={12} aria-hidden="true" /></a></figcaption>
                     </figure>
                   </section>;
                 })}

@@ -74,9 +74,9 @@ export const caseStudies = [
       { title: "Oversee", detail: "Administrators review registrations, sales orders, accounts, communications and operational reporting." }
     ],
     portals: [
-      { id: "ienroll-programs", audience: "Parents & guardians", title: "Family / enrollment portal", description: "Browse programs and registration options, manage student and family profiles, current registrations, absences and pickups.", caption: "Program listings · Local demo data" },
-      { id: "ienroll-staff", audience: "Teachers, drivers & front desk", title: "Staff operations portal", description: "Track class attendance, work checks, absences, driver check-ins and student pickup workflows.", caption: "Driver check-in · Earlier demo capture" },
-      { id: "ienroll-admin", audience: "School administrators", title: "Administration portal", description: "Review user and student records, sales orders, change requests, reports, email templates and staff operations from one workspace.", caption: "Staff operations · Earlier demo capture" }
+      { id: "ienroll-programs", audience: "Parents & guardians", title: "Family / enrollment portal", description: "Browse programs and registration options, manage student and family profiles, current registrations, absences and pickups.", caption: "Program catalog · Local demo data" },
+      { id: "ienroll-staff", audience: "Teachers, drivers & front desk", title: "Staff operations portal", description: "Track class attendance, work checks, absences, driver check-ins and student pickup workflows.", caption: "Teacher work check · Local demo data" },
+      { id: "ienroll-admin", audience: "School administrators", title: "Administration portal", description: "Review user and student records, sales orders, change requests, reports, email templates and staff operations from one workspace.", caption: "Sales order review · Local demo data" }
     ],
     contribution: [
       "Modernized enrollment, administrative and customer-facing workflows.",
