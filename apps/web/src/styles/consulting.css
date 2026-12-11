@@ -151,3 +151,11 @@
   .site-nav a { padding:7px 6px; white-space:nowrap; font-size:.79rem; flex-shrink:0; }
   .consult-section { scroll-margin-top:112px; }
 }
+
+/* The consulting home ends at contact; supporting credentials live in the footer. */
+.consult-contact { padding-bottom:clamp(3rem,6vw,5.5rem); }
+.consult-privacy { width:min(var(--wide-max),calc(100% - var(--page-gutter)*2)); margin:0 auto 1.25rem; color:var(--text-muted); font:400 .75rem/1.5 var(--font-sans) !important; }
+@media(max-width:640px) {
+  .site-actions__mail { display:inline-flex; padding-inline:8px; gap:4px; white-space:nowrap; }
+  .site-actions__mail svg { display:none; }
+}

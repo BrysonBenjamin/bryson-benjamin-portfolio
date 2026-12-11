@@ -94,3 +94,21 @@ See [docs/linear-sync.md](docs/linear-sync.md) for the schedule, public gate, st
 ## Sa-Sa framework
 
 The delivery contract, character guide, rendering decision, safety policy, architecture ADR, asset workflow, [page-author guide](docs/sa-sa/page-author-guide.md), and [agent gateway runbook](docs/sa-sa/agent-runbook.md) live in [docs/sa-sa](docs/sa-sa/). The web build validates the 100×100 Sa-Sa asset pack before bundling.
+
+## Consulting analytics and meeting inquiries
+
+The production site records fixed daily aggregate pageview and link-click counts in the existing Cloudflare D1 database (`consulting_analytics_daily`). No analytics cookies, visitor identifiers, raw URLs, referrer paths, form data or IP addresses are stored by the analytics code. Do Not Track and Global Privacy Control opt-outs are honored. Preview and local hosts are excluded.
+
+Authenticated reporting: in the Cloudflare dashboard, open D1 → `brysonbenjamin-public` → Console. Query:
+
+```sql
+SELECT day, event, SUM(count) AS total
+FROM consulting_analytics_daily
+WHERE day >= date('now', '-29 days')
+GROUP BY day, event
+ORDER BY day DESC, event;
+```
+
+For outreach attribution, use `?utm_source=linkedin`, `?utm_source=email` or `?utm_source=outreach`. To compare source categories, group `count` by `source` and `event`. Clicks indicate interest, not confirmed meetings or unique visitors. There is no public reporting endpoint.
+
+The contact CTA uses an email inquiry by default. Set `VITE_CONSULTATION_BOOKING_URL` to an approved HTTPS scheduling page in the Cloudflare Pages production build environment and redeploy to switch to a booking link while retaining email as a fallback.

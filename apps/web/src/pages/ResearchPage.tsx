@@ -117,7 +117,7 @@ function ResearchPage() {
       <Section className="research-section research-read-section" eyebrow="Read it" id="read">
         <div className="section-heading">
           <h2>The full paper</h2>
-          <p>29 pages, including model specification, robustness checks, and appendix tables.</p>
+          <p>35 pages, including model specification, robustness checks, and appendix tables.</p>
         </div>
         <div className="research-viewer">
           <iframe src={researchPaper.pdfPath} title={`${researchPaper.title} — full paper PDF`} loading="lazy" />

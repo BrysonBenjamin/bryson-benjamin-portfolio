@@ -38,26 +38,26 @@ export const caseStudies = [
     role: "Product management & full-stack engineering",
     challenge: "A scheduled food marketplace needs coordinated customer, vendor and distributor experiences, with reliable ordering and payments.",
     contribution: [
-      "Developed customer marketplace and multi-tenant vendor functionality.",
-      "Worked on order flows, payment and authentication integrations, and distributor tooling.",
-      "Contributed to application consolidation, deployment workflows and production issue resolution."
+      "Led development of a customer marketplace for scheduled food drops.",
+      "Launched a multi-tenant vendor portal for managing and uploading menus.",
+      "Conducted customer interviews, deployed releases and handled customer support and post-release fixes."
     ],
-    outcome: "Delivered marketplace capabilities and ongoing product improvements spanning requirements, implementation and release.",
+    outcome: "A customer-facing marketplace and vendor portal, supported by ongoing releases and post-release improvements.",
     tags: ["React", "Python", "Payments", "Product delivery"]
   },
   {
     id: "ienroll",
-    name: "IEnroll",
+    name: "iEnroll",
     sector: "Education · Business operations",
     title: "Making enrollment and school administration easier to operate.",
     role: "Product management & full-stack engineering",
-    challenge: "Education teams need reliable enrollment, attendance and reporting workflows that work for non-technical staff.",
+    challenge: "Education teams need reliable enrollment, administration and reporting workflows that work for non-technical staff.",
     contribution: [
       "Modernized enrollment, administrative and customer-facing workflows.",
-      "Worked across attendance, reporting, internal tools and templated communications.",
-      "Coordinated requirements, frontend/backend implementation, QA and fixes."
+      "Implemented automated email templates and editing for non-technical staff.",
+      "Created internal database tools for reading and updating records; worked across reporting, UX and on-call fixes."
     ],
-    outcome: "Delivered improvements to the operational software that supports day-to-day administration.",
+    outcome: "Improved administrative workflows, communications tooling and access to operational records.",
     tags: ["React", "Django", "Workflow design", "Reporting"]
   },
   {
@@ -68,9 +68,9 @@ export const caseStudies = [
     role: "Product design & engineering",
     challenge: "Worldbuilding requires structured information, context-aware navigation and an interface that supports exploration.",
     contribution: [
-      "Designed a knowledge graph and agentic tool-calling workflow.",
-      "Implemented context assembly and a TypeScript MCP server.",
-      "Deployed an application using Gemini, Firebase and Google Cloud."
+      "Designed a knowledge graph with ten node categories and seven relationship types.",
+      "Built a 13-tool TypeScript MCP server and context-ranking workflow.",
+      "Deployed the prototype with Gemini, Firebase and Google Cloud Run."
     ],
     outcome: "Built a working AI-powered product prototype demonstrating practical integration and system design.",
     tags: ["MCP", "Gemini", "TypeScript", "Knowledge graphs"]

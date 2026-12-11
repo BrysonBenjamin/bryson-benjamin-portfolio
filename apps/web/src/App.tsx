@@ -1,5 +1,6 @@
 import type { Location } from "react-router-dom";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { AnalyticsTracker } from "./analytics/AnalyticsTracker";
 import TaskOverlay from "./components/TaskOverlay";
 import { SiteFooter } from "./components/layout/SiteFooter";
 import { SiteHeader } from "./components/layout/SiteHeader";
@@ -21,6 +22,7 @@ function App() {
     <SaSaProvider>
       <SaSaSceneProvider>
         <div className="portfolio-shell">
+          <AnalyticsTracker />
           <SiteHeader />
 
           <main aria-label="Bryson Benjamin technical consulting">

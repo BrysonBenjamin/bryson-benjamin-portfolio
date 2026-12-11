@@ -1,16 +1,17 @@
-import { GitBranch, Mail } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Mail } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { ThemeToggle } from "../brand/ThemeToggle";
 
 const navItems = [
   { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
   { href: "/#approach", label: "Approach" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" }
+  { href: "/#about", label: "About" }
 ];
 
 export function SiteHeader() {
+  const { pathname } = useLocation();
+  const homeHref = (href: string) => pathname === "/" ? href.slice(1) : href;
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -20,29 +21,22 @@ export function SiteHeader() {
 
         <nav className="site-nav" aria-label="Primary navigation">
           {navItems.map((item) => (
-            <a href={item.href} key={item.href}>
+            <a href={homeHref(item.href)} key={item.href} data-analytics={item.label === "Services" ? "services_click" : item.label === "Work" ? "work_click" : undefined} data-analytics-location="header">
               {item.label}
             </a>
           ))}
-          <Link to="/resume">Resume</Link>
         </nav>
 
         <div className="site-actions">
-          <a
-            className="bb-icon-button"
-            href="https://github.com/BrysonBenjamin"
-            aria-label="Bryson Benjamin on GitHub"
-            title="GitHub"
-          >
-            <GitBranch size={18} aria-hidden="true" />
-          </a>
           <ThemeToggle />
           <a
             className="bb-button bb-button--sm bb-button--secondary site-actions__mail"
-            href="/#contact"
+            href={homeHref("/#contact")}
+            data-analytics="contact_intent"
+            data-analytics-location="header"
           >
             <Mail size={16} aria-hidden="true" />
-            Discuss a project
+            Let’s talk
           </a>
         </div>
       </div>

@@ -45,12 +45,12 @@ export const researchStats: readonly ResearchStat[] = [
   {
     label: "Effect in close 4th-quarter kicks",
     value: "−0.33 pp",
-    meta: "per 100 seconds remaining, p < 0.05"
+    meta: "per 100-second decrease in time remaining, p < 0.05"
   },
   {
     label: "Kickers controlled for",
     value: "179",
-    meta: "individual fixed effects, 6 robustness checks"
+    meta: "individual fixed effects, alternative specifications"
   }
 ];
 
