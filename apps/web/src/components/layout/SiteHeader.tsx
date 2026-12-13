@@ -3,9 +3,9 @@ import { useLocation } from "react-router-dom";
 import { ThemeToggle } from "../brand/ThemeToggle";
 
 const navItems = [
-  { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
-  { href: "/#approach", label: "Approach" },
+  { href: "/#services", label: "Packages" },
+  { href: "/#process", label: "Process" },
   { href: "/#about", label: "About" }
 ];
 
@@ -21,7 +21,7 @@ export function SiteHeader() {
 
         <nav className="site-nav" aria-label="Primary navigation">
           {navItems.map((item) => (
-            <a href={homeHref(item.href)} key={item.href} data-analytics={item.label === "Services" ? "services_click" : item.label === "Work" ? "work_click" : undefined} data-analytics-location="header">
+            <a href={homeHref(item.href)} key={item.href} data-analytics={item.label === "Packages" ? "services_click" : item.label === "Work" ? "work_click" : undefined} data-analytics-location="header">
               {item.label}
             </a>
           ))}

@@ -4,7 +4,7 @@ export function SiteFooter() {
       <div className="site-footer__inner">
         <p>Bryson Benjamin · Technical consulting & solutions engineering</p>
         <div className="site-footer__links">
-          <a href="/#services">Services</a>
+          <a href="/#services">Packages</a>
           <a href="/research">Research</a>
           <a href="/resume" data-analytics="resume_click" data-analytics-location="footer">Resume</a>
           <a href="https://www.linkedin.com/in/bryson-benjamin-41677a21b/" data-analytics="linkedin_click" data-analytics-location="footer">LinkedIn</a>
