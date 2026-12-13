@@ -302,8 +302,9 @@
 .lp-career li { border:1px solid var(--line); border-radius:3px; padding:6px 10px; background:var(--surface-card); }
 .lp-career li.lp-career__arrow { border:0; background:none; padding:0; color:var(--text-faint); }
 .lp-career li.is-current { background:var(--text-body); border-color:var(--text-body); color:var(--bg); }
-.lp-about__panel { flex:1 1 340px; min-width:0; background:var(--surface-sunken); border-top:3px solid var(--accent); border-radius:2px; padding:24px; display:flex; flex-direction:column; gap:16px; }
+.lp-about__panel { flex:0 1 380px; min-width:0; background:var(--surface-sunken); border-top:3px solid var(--accent); border-radius:2px; padding:24px; display:flex; flex-direction:column; gap:16px; }
 .lp-about__panel h3 { font-size:1.1875rem; }
+.lp-about__photo { display:block; width:100%; aspect-ratio:4 / 5; height:auto; object-fit:cover; object-position:50% 20%; background:var(--bb-paper-3); border-radius:2px; }
 .lp-about__links { display:flex; flex-wrap:wrap; gap:10px; }
 
 /* Testimonials (hidden until quotes exist) */

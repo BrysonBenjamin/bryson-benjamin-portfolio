@@ -11,6 +11,7 @@ import {
 } from "../content/consulting";
 import { consultationEmail, consultationHref } from "../content/contact";
 import cookshareMarketplace from "../assets/cookshare-marketplace.jpg";
+import brysonHeadshot from "../assets/bryson-headshot.jpg";
 import ienrollAdmin from "../assets/ienroll-admin.jpg";
 import ienrollPrograms from "../assets/ienroll-programs.jpg";
 import ienrollStaff from "../assets/ienroll-staff.jpg";
@@ -211,7 +212,8 @@ function HomePage() {
             ))}
           </ol>
         </div>
-        <aside className="lp-about__panel" aria-label="Tools and practices">
+        <aside className="lp-about__panel" aria-label="Bryson Benjamin, tools and practices">
+          <img className="lp-about__photo" src={brysonHeadshot} alt="Bryson Benjamin" width={1000} height={1500} loading="lazy" decoding="async" />
           <h3>Tools &amp; practices</h3>
           <ul className="lp-tags lp-tags--panel">{about.tools.map((t) => <li key={t}>{t}</li>)}</ul>
           <div className="lp-about__links">

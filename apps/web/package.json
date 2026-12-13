@@ -5,13 +5,14 @@
   "packageManager": "bun@1.3.11",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "bun run validate:sa-sa && tsc -p tsconfig.json --noEmit && vite build",
+    "build": "bun run validate:sa-sa && bun run check:placeholders && tsc -p tsconfig.json --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "validate:sa-sa": "bun ../../scripts/validateSaSaAssets.mjs",
     "d1:migrate": "wrangler d1 migrations apply brysonbenjamin-public --remote",
-    "deploy": "wrangler pages deploy dist"
+    "deploy": "wrangler pages deploy dist",
+    "check:placeholders": "bun ../../scripts/checkPlaceholders.mjs"
   },
   "dependencies": {
     "@bryson-benjamin/sa-sa-contracts": "workspace:*",
