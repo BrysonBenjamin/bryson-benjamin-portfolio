@@ -10,6 +10,7 @@ import {
   processIntro, processSteps, proofPoints, showPricing, testimonials, work
 } from "../content/consulting";
 import { consultationEmail, consultationHref } from "../content/contact";
+import { privatePagesEnabled } from "../config/privatePages";
 import cookshareMarketplace from "../assets/cookshare-marketplace.jpg";
 import brysonHeadshot from "../assets/bryson-headshot.jpg";
 import ienrollAdmin from "../assets/ienroll-admin.jpg";
@@ -216,10 +217,12 @@ function HomePage() {
           <img className="lp-about__photo" src={brysonHeadshot} alt="Bryson Benjamin" width={1000} height={1500} loading="lazy" decoding="async" />
           <h3>Tools &amp; practices</h3>
           <ul className="lp-tags lp-tags--panel">{about.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-          <div className="lp-about__links">
-            <Link className="lp-button lp-button--secondary lp-button--sm" to="/resume" data-analytics="resume_click" data-analytics-location="about">View résumé <FileText size={16} aria-hidden="true" /></Link>
-            <Link className="lp-button lp-button--secondary lp-button--sm" to="/research">Research paper</Link>
-          </div>
+          {privatePagesEnabled ? (
+            <div className="lp-about__links">
+              <Link className="lp-button lp-button--secondary lp-button--sm" to="/resume" data-analytics="resume_click" data-analytics-location="about">View résumé <FileText size={16} aria-hidden="true" /></Link>
+              <Link className="lp-button lp-button--secondary lp-button--sm" to="/research">Research paper</Link>
+            </div>
+          ) : null}
         </aside>
       </section>
 

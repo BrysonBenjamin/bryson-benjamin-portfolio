@@ -1,9 +1,10 @@
 import type { Location } from "react-router-dom";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AnalyticsTracker } from "./analytics/AnalyticsTracker";
 import TaskOverlay from "./components/TaskOverlay";
 import { SiteFooter } from "./components/layout/SiteFooter";
 import { SiteHeader } from "./components/layout/SiteHeader";
+import { privatePagesEnabled } from "./config/privatePages";
 import { SaSaActor } from "./features/sa-sa/SaSaActor";
 import { SaSaProvider } from "./features/sa-sa/SaSaProvider";
 import { SaSaSceneProvider } from "./features/sa-sa/SaSaSceneProvider";
@@ -28,21 +29,26 @@ function App() {
           <main aria-label="Bryson Benjamin technical consulting">
             <Routes location={background ?? location}>
               <Route path="/" element={<HomePage />} />
-              <Route path="/research" element={<ResearchPage />} />
-              <Route path="/resume" element={<ResumePage />} />
-              <Route path="/log/:id" element={<TaskPage />} />
-              <Route path="/sa-sa/playground" element={<SaSaPlaygroundPage />} />
+              {privatePagesEnabled && (
+                <>
+                  <Route path="/research" element={<ResearchPage />} />
+                  <Route path="/resume" element={<ResumePage />} />
+                  <Route path="/log/:id" element={<TaskPage />} />
+                  <Route path="/sa-sa/playground" element={<SaSaPlaygroundPage />} />
+                </>
+              )}
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
 
-          {background && (
+          {privatePagesEnabled && background && (
             <Routes>
               <Route path="/log/:id" element={<TaskOverlay />} />
             </Routes>
           )}
 
           <SiteFooter />
-          {location.pathname === "/sa-sa/playground" && <SaSaActor hidden={Boolean(background)} />}
+          {privatePagesEnabled && location.pathname === "/sa-sa/playground" && <SaSaActor hidden={Boolean(background)} />}
         </div>
       </SaSaSceneProvider>
     </SaSaProvider>

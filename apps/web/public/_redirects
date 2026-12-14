@@ -1,1 +1,10 @@
+# Side pages are hidden from the public consulting site (code kept; see src/config/privatePages.ts).
+# Run `bun run dev` locally to work on them. These rules must stay above the SPA fallback.
+/research            /  302
+/research/*          /  302
+/resume              /  302
+/resume/*            /  302
+/papers/*            /  302
+/log/*               /  302
+/sa-sa/*             /  302
 /*  /index.html  200

@@ -6,9 +6,11 @@
 
 /papers/*
   Content-Security-Policy: frame-ancestors 'self'
+  X-Robots-Tag: noindex, nofollow
 
 /resume/*
   Content-Security-Policy: frame-ancestors 'self'
+  X-Robots-Tag: noindex, nofollow
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
