@@ -68,6 +68,10 @@ Both the Neon (Postgres) and D1 databases apply pending migrations automatically
 
 For a one-off manual deploy without waiting on Cloudflare's build, `bun run --cwd apps/web deploy` runs `wrangler pages deploy dist` against a local build.
 
+### Hidden side pages
+
+`/research`, `/resume`, `/log/:id` and `/sa-sa/playground` (plus `/papers/*` and `/resume/*` PDFs) are kept in the code but hidden from the public consulting site. Production redirects them to `/` via `apps/web/public/_redirects`, and the app only registers their routes in `vite dev` or when built with `VITE_ENABLE_PRIVATE_PAGES=true` (see `apps/web/src/config/privatePages.ts`). To bring one back, delete its lines in `_redirects` and lift it out of the `privatePagesEnabled` guard. `sitemap.xml` lists only `/`.
+
 Render should deploy the API from the repository root using the included `render.yaml` Blueprint.
 The Blueprint builds the shared database package, builds the API, starts `apps/api` with Bun, and checks `/health`.
 

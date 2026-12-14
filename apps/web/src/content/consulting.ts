@@ -203,7 +203,7 @@ export const about = {
   title: "Business analyst first, engineer second.",
   paragraphs: [
     "I studied economics and data science at NYU, evaluated ERP systems for a pharmaceutical manufacturer, and tested a fintech lending platform before becoming the primary engineer on iEnroll and CookShare. That mix means I start from how your business runs, not from a framework.",
-    "I use AI tools to move faster, and I build with them too: Ekrixi AI is a knowledge-graph studio with a 13-tool MCP server that I built."
+    "I use AI tools to move faster, and I build with them too, from MCP tool integrations to AI-assisted workflow automation."
   ],
   career: ["Economics + Data Science, NYU", "Fintech QA", "ERP evaluation", "iEnroll + CookShare"],
   tools: ["React", "TypeScript", "Python", "Django", "SQL / Postgres", "Stripe", "Cloudflare", "MCP / AI integration"]
@@ -224,7 +224,6 @@ export const contact = {
  * - iEnroll results: [N] students across [N] programs; replaced [manual process], saving about [X] hours a week.
  * - CookShare: [N] customer interviews; [N] vendors, [N] orders, [N] drops; "support tickets answered same day";
  *   "Vendor payouts run on Stripe Connect" [verify].
- * - Ekrixi AI "shipped in 13 days" [verify].
  * - Testimonials from the iEnroll owner and CookShare founder ([Name], [Role]).
  * - Headshot for the About panel.
  * - Promises: "Most clients start with an audit", "reply within one business day", "[30] days of fixes".
