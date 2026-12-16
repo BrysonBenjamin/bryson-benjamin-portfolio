@@ -86,7 +86,7 @@ export const heroThread: readonly ThreadStop[] = [
 ];
 
 export const proofPoints = [
-  { title: "Live in production", body: "iEnroll and CookShare serve real families, schools and food vendors today.", source: "Check: ienroll.co · cookshare.us" },
+  { title: "Live in production", body: "iEnroll and CookShare serve real families, schools and food vendors today.", source: "Check: beebest.ienroll.co · cookshare.us" },
   { title: "Business analysis first", body: "Costed Odoo, NetSuite and Dynamics and mapped data flows for a pharmaceutical manufacturer before any code.", source: "Source: ERP evaluation, 2024" },
   { title: "Tested like fintech", body: "Wrote test plans and regression suites for a lending platform’s API and loan flows.", source: "Source: fintech QA, 2022–23" }
 ] as const;
@@ -127,8 +127,8 @@ export const ienroll = {
   sector: "Education · Business operations",
   name: "iEnroll",
   tagline: "Enrollment, attendance and pickups in one system.",
-  url: "https://ienroll.co",
-  domain: "ienroll.co",
+  url: "https://beebest.ienroll.co",
+  domain: "beebest.ienroll.co",
   summary: "After-school programs ran registration, rosters and family emails across forms, spreadsheets and inboxes. I built three portals on one shared set of student and household records. The registration you followed at the top of this page runs on iEnroll.",
   steps: [
     { title: "Enroll", detail: "Families browse programs, register students, report absences and pickups." },

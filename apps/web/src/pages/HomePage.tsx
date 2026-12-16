@@ -128,10 +128,10 @@ function HomePage() {
             <ul className="lp-tags" aria-label="Stack and practices">{ienroll.tags.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
           <div className="lp-case__shots">
-            <BrowserShot src={ienrollAdmin} alt="iEnroll administration portal showing enrollment sales order review" address="ienroll.co · admin" caption="Admin portal · order review · demo data" ratio="16 / 9" width={1280} height={720} />
+            <BrowserShot src={ienrollAdmin} alt="iEnroll administration portal showing enrollment sales order review" address="beebest.ienroll.co · admin" caption="Admin portal · order review · demo data" ratio="16 / 9" width={1280} height={720} />
             <div className="lp-case__shot-pair">
-              <BrowserShot src={ienrollPrograms} alt="iEnroll family portal program catalog" address="ienroll.co · family" caption="Family portal · demo data" ratio="16 / 10" width={1280} height={720} />
-              <BrowserShot src={ienrollStaff} alt="iEnroll teacher work-check roster" address="ienroll.co · staff" caption="Staff portal · demo data" ratio="16 / 10" width={1280} height={720} />
+              <BrowserShot src={ienrollPrograms} alt="iEnroll family portal program catalog" address="beebest.ienroll.co · family" caption="Family portal · demo data" ratio="16 / 10" width={1280} height={720} />
+              <BrowserShot src={ienrollStaff} alt="iEnroll teacher work-check roster" address="beebest.ienroll.co · staff" caption="Staff portal · demo data" ratio="16 / 10" width={1280} height={720} />
             </div>
           </div>
         </article>
