@@ -15,11 +15,12 @@
     "check:placeholders": "bun ../../scripts/checkPlaceholders.mjs"
   },
   "dependencies": {
-    "@bryson-benjamin/sa-sa-contracts": "workspace:*",
     "@bryson-benjamin/portfolio-content": "workspace:*",
+    "@bryson-benjamin/sa-sa-contracts": "workspace:*",
     "@vitejs/plugin-react": "latest",
     "framer-motion": "latest",
     "lucide-react": "latest",
+    "posthog-js": "1",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
