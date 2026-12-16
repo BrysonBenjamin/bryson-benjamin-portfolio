@@ -1,15 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { buildPostHogEvent, postHogIngestUrl } from "./posthog";
+import { buildPostHogEvent, postHogApiHost } from "./posthog";
 
-describe("PostHog relay", () => {
-  it("transmits only the fixed categories and anonymous event ID", () => {
-    const event = buildPostHogEvent({ event: "booking_click", route: "home", placement: "hero", source: "linkedin" }, "phc_test", "random-event-id");
-    expect(event).toEqual({ api_key: "phc_test", event: "consulting_booking_click", distinct_id: "random-event-id", properties: { route: "home", placement: "hero", source: "linkedin", $process_person_profile: false, $geoip_disable: true } });
+describe("PostHog browser capture", () => {
+  it("keeps the consulting_* event names and fixed categories", () => {
+    const event = buildPostHogEvent({ event: "booking_click", route: "home", placement: "hero", source: "linkedin" });
+    expect(event).toEqual({ event: "consulting_booking_click", properties: { route: "home", placement: "hero", source: "linkedin" } });
+  });
+  it("no longer disables GeoIP or sets its own anonymous ID", () => {
+    const { properties } = buildPostHogEvent({ event: "page_view", route: "home", placement: "page", source: "direct" });
+    expect(properties).not.toHaveProperty("$geoip_disable");
+    expect(properties).not.toHaveProperty("distinct_id");
   });
   it("accepts only official Cloud ingestion hosts", () => {
-    expect(postHogIngestUrl("https://us.i.posthog.com/")).toBe("https://us.i.posthog.com/i/v0/e/");
-    expect(postHogIngestUrl("https://eu.i.posthog.com")).toBe("https://eu.i.posthog.com/i/v0/e/");
-    expect(postHogIngestUrl("https://example.com")).toBeNull();
-    expect(postHogIngestUrl(undefined)).toBeNull();
+    expect(postHogApiHost("https://us.i.posthog.com/")).toBe("https://us.i.posthog.com");
+    expect(postHogApiHost("https://eu.i.posthog.com")).toBe("https://eu.i.posthog.com");
+    expect(postHogApiHost("https://example.com")).toBeNull();
+    expect(postHogApiHost(undefined)).toBeNull();
   });
 });

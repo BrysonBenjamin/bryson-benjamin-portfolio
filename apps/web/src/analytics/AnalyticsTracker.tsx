@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { classifySource, isAnalyticsPayload, routeForPath } from "./events";
 import type { AnalyticsPayload } from "./events";
+import { capturePostHogEvent, checkPostHogConfig, startPostHog } from "./posthog";
 
 function trackingAllowed() {
   const browser = navigator as Navigator & { globalPrivacyControl?: boolean };
@@ -11,6 +12,7 @@ function trackingAllowed() {
 
 function send(payload: AnalyticsPayload) {
   if (!trackingAllowed()) return;
+  capturePostHogEvent(payload);
   void fetch("/api/analytics", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload), keepalive: true, credentials: "omit" }).catch(() => { /* Analytics is best effort. */ });
 }
@@ -19,6 +21,11 @@ export function AnalyticsTracker() {
   const { pathname } = useLocation();
   const source = useRef(classifySource(window.location.search, document.referrer, window.location.origin));
   const previousPath = useRef<string | null>(null);
+
+  useEffect(() => {
+    checkPostHogConfig();
+    if (trackingAllowed()) startPostHog();
+  }, []);
 
   useEffect(() => {
     const route = routeForPath(pathname);
